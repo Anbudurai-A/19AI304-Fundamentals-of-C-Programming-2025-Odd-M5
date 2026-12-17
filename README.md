@@ -36,25 +36,6 @@
   Inside `swapr(*x, *y)` function:
   - **Step 11.1:** Swap the values pointed to by `x` and `y`.  
   - **Step 11.2:** Print the swapped values (affects actual parameters).
-### Step 12: 
-  Stop
-# Program:
-# Output:
-# Result: 
-  Thus, the program was implemented and executed successfully, and the required output was obtained.
-
-
-# 19AI304-Fundamentals-of-C-Programming-2025-Odd-M5
-# IAPR-5- Module 5 - FoC
-# Ex.No:22
-  Implement a C program to generate the Fibonacci series using a recursive function. The program should accept a positive integer n and display the first n terms of the Fibonacci sequence.
-# Date : 
-# Aim:
-  To implement a C program that uses a recursive function to generate and display the Fibonacci series for a given number of terms.
-# Algorithm:
-### Step 1:
-  Start
-### Step 2: 
   Include the standard input-output library: #include<stdio.h>.
 ### Step 3:
   Declare a recursive function `fibo(int x)` that returns the Fibonacci number at position `x`.  
@@ -77,29 +58,33 @@
 ### Step 10:
   Stop
 # Program:
+```
+#include <stdio.h>
+
+int fibo(int x)
+{
+    if (x == 0 || x == 1)
+        return x;
+    else
+        return fibo(x - 1) + fibo(x - 2);
+}
+
+int main()
+{
+    int n, i;
+
+    printf("Enter number of terms: ");
+    scanf("%d", &n);
+
+    printf("Fibonacci series:\n");
+
+    for (i = 0; i < n; i++)
+        printf("%d ", fibo(i));
+
+    return 0;
+}
+```
 # Output:
-# Result: 
-Thus, the program was implemented and executed successfully, and the required output was obtained.
-
-
-# 19AI304-Fundamentals-of-C-Programming-2025-Odd-M5
-# IAPR-5- Module 5 - FoC
-# Ex.No:23
-   Implement a C program to demonstrate recursion by printing a sequence of even or odd numbers from a given lower limit to an upper limit, with each recursive call progressing by 2.
-# Date : 
-# Aim:
-  To implement a C program that uses a recursive function to print even or odd numbers in a specified range based on the starting value provided by the user.
-# Algorithm:
-### Step 1:
-  Start
-### Step 2: 
-  Include the standard input-output library: #include<stdio.h>. 
-### Step 3:
-  Declare a recursive function `printEvenOdd(int cur, int limit)` to print numbers from `cur` to `limit` with a step of 2.
-### Step 4:
-  In the `main()` function, declare two integer variables: `lowerLimit` and `upperLimit`.
-### Step 5:
-  Prompt the user to enter the lower limit of the range.
 ### Step 6:
   Read and store the lower limit.
 ### Step 7:
@@ -119,56 +104,46 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 12:
   Stop
 # Program:
+```
+#include <stdio.h>
+
+void printEvenOdd(int cur, int limit)
+{
+    if (cur > limit)
+        return;
+
+    printf("%d", cur);
+
+    if (cur + 2 <= limit)
+        printf(", ");
+
+    printEvenOdd(cur + 2, limit);
+}
+
+int main()
+{
+    int lowerLimit, upperLimit;
+
+    printf("Enter lower limit: ");
+    scanf("%d", &lowerLimit);
+
+    printf("Enter upper limit: ");
+    scanf("%d", &upperLimit);
+
+    printf("Even/Odd numbers in the range:\n");
+
+    printEvenOdd(lowerLimit, upperLimit);
+
+    return 0;
+}
+```
 # Output:
+<img width="507" height="212" alt="image" src="https://github.com/user-attachments/assets/f0bdf95a-167c-4d0a-8d2d-1a4bffee6764" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
-
 # 19AI304-Fundamentals-of-C-Programming-2025-Odd-M5
-# IAPR-5- Module 5 - FoC
-# Ex.No:24
-   Implement a C program that dynamically allocates memory using calloc(), accepts integer inputs from the user, computes their sum, and prints the sum.
-# Date : 
-# Aim:
-  To implement a C program that dynamically allocates memory for an array of integers using calloc(), accepts elements from the user, computes their sum, and displays the sum.
-# Algorithm:
-### Step 1:
-  Start
-### Step 2: 
-  Include the standard input-output library: #include<stdio.h>. 
-### Step 3:
-  a. Declare a pointer `ptr` to `int`.  
-  b. Declare integers `n`, `i`, and `sum` (initialize `sum = 0`).
-### Step 4:
-  Read the integer `n` from the user (the number of integers to be stored).
-### Step 5:
-  Use the `calloc()` function to allocate memory for `n` integers:  
-  `ptr = calloc(n, sizeof(int))`
-### Step 6:
-  If `ptr` is not `NULL`, continue to the next step; otherwise, memory allocation failed (the program exits).
-### Step 7:
-  For each `i` from `0` to `n - 1`:  
-  a. Read an integer from the user.  
-  b. Store it at memory location `ptr + i`.
-### Step 8:
-  For each `i` from `0` to `n - 1`:  
-  a. Access the value stored at `ptr + i`.  
-  b. Add it to `sum`.
-### Step 9:
-  Print the value of `sum`.
-### Step 10:
-  Call `free(ptr);` to release the memory allocated by `calloc()`.
-### Step 11:
-  Stop
-# Program:
-# Output:
-# Result: 
-Thus, the program was implemented and executed successfully, and the required output was obtained.
-
-
-# 19AI304-Fundamentals-of-C-Programming-2025-Odd-M5
-# IAPR-5- Module 5 - FoC
-# Ex.No:25
    Implement a C program that reads a set of integers into an array and displays the array elements using a user-defined function.
 # Date : 
 # Aim:
@@ -197,6 +172,35 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+```
+#include <stdio.h>
+
+void displayArray(int *arr, int size)
+{
+    int i;
+
+    printf("Array elements:\n");
+
+    for (i = 0; i < size; i++)
+        printf("%d ", *(arr + i));
+}
+
+int main()
+{
+    int arr[5], i;
+
+    printf("Enter 5 integers:\n");
+
+    for (i = 0; i < 5; i++)
+        scanf("%d", &arr[i]);
+
+    displayArray(arr, 5);
+
+    return 0;
+}
+```
 # Output:
+<img width="306" height="140" alt="image" src="https://github.com/user-attachments/assets/08110d9f-1395-49e1-8807-89700053aadb" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
